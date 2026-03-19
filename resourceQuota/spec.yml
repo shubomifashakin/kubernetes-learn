@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ResourceQuota
+
+metadata:
+  name: compute-quota
+  namespace: dev
+
+spec:
+  hard:
+    pods: 10 # the maximum amount of pods that can exist in the namespace
+    requests.cpu: 4 # The sum of all CPU requests across pods in this namespace cannot exceed 4 cores
+    requests.memory: 4Gi # The sum of all memory requests across all pods in the namespace cannot exceed 4GiB.
+    limits.cpu: "10" # combined cpu usage by all pods can never exceed 10 cores
+    limits.memory: 10Gi # combined memory usage by all pods can never exceed 10gb whether there are free resources or not
+
+
+# The dev namespace is allowed a maximum of 10 pods.
+# All those pods combined can only request up to 4 CPU cores and 5GiB of memory from the cluster, this is what Kubernetes guarantees & reserves for them.
+# But even if spare resources are available on the nodes, those pods can never collectively exceed 10 CPU cores and 10GiB of memory under any circumstances. Those are the hard ceilings.

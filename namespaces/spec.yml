@@ -1,0 +1,9 @@
+apiVersion: v1
+
+kind: Namespace
+
+metadata:
+  name: dev
+
+  # we can also just use the command line to create a namespace
+  # kubectl create namespace dev

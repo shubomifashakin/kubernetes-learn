@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+
+kind: ReplicaSet
+
+metadata:
+  name: myapp-replicaset
+  labels:
+    type: frontend
+
+spec:
+  template: # always needed. This basically describes how to create the pod, serves as a blueprint for creating the pods.
+    metadata:
+      name: my-app
+      labels:
+        type: frontend
+
+    spec:
+      containers:
+        - name: nginx-container # the spec file of the pod to run, always needed incase the pod goes down
+          image: nginx
+
+  replicas: 5 # the amount of pods that should always be running at all times. basically the desired state
+
+  selector: # always needed in replicaSet.
+    matchLabels:
+      type: frontend # only pods that match this label would be monitored. Always required for replicaset
+
+
+# so basically this creates a replicaset that creates 5 pods with the nginx image and the label type: frontend.
+# The replicaset would only scale or apply to pods that contain the label type: frontend
+
+# the reason selector is always required in a ReplicaSet (but wasn't in the older ReplicationController) is because the selector is what allows the ReplicaSet to adopt existing pods that match the label, not just the ones it creates itself.
+# So if we already had 2 pods running with type: frontend before creating this ReplicaSet, the ReplicaSet would adopt those 2 and only spin up 3 more to reach the desired 5 replicas. It doesn't blindly create 5 new pods, it counts existing matching pods first.

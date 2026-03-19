@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  app: myapp-Service
+
+spec:
+  ports:
+    - targetPort: 80 # port on the pod
+      port: 80 # port on the service
+      nodePort: 80 # port on the node/server
+
+  selector:
+    app: myapp # this service would only be used for pods with this label

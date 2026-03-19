@@ -1,0 +1,18 @@
+apiVersion: v1 #the version of the kubernetes api we are using to create the object
+
+kind: Pod
+
+metadata:
+  name: myapp-pod # the name that would be given to the pod
+  labels: # labels that would be attached to the pod, for easy identification/search
+    app: myapp
+
+spec:
+  containers: # the containers that the pod should run and the image that should be used to create them. basically the blueprint for creating the pod
+    - name: nginx-container
+      image: nginx
+      command: ["sleep"] # this replaces/overwrites the ENTRYPOINT command in our docker image
+      args: ["3600"] # this replaces/overwrites the CMD command in our docker image
+
+
+# so basically this pod runs a container called nginx-container using the nginx image. It replaces the default entrypoint value and cmd values that were specified in the nginx image

@@ -1,0 +1,25 @@
+apiVersion: v1
+
+kind: ReplicationController
+
+metadata:
+  name: myapp-rc
+  labels:
+    type: frontend
+
+spec:
+  template: # basically describes the pod that we want to create
+    metadata:
+      name: myapp-pod
+      labels:
+        app: myapp
+
+    spec:
+      containers:
+        - name: nginx-container
+          image: nginx
+
+  replicas: 5 # this is the desired count of pods that we want running at all times
+
+
+  # selector: does not need to be specified, if not specified it just assumes the label states in our template metadata
